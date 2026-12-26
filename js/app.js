@@ -1,0 +1,397 @@
+(() => {
+  "use strict";
+  const page = document.body.dataset.page;
+  const byId = (id) => document.getElementById(id);
+
+  /* ---------- Helpers ---------- */
+
+  function createElement(tag, className, text) {
+    const element = document.createElement(tag);
+    if (className) element.className = className;
+    if (text) element.textContent = text;
+    return element;
+  }
+
+  function createLink(url, text, className) {
+    const link = createElement("a", className, text);
+    link.href = url;
+    return link;
+  }
+
+  function openInNewTab(link) {
+    link.target = "_blank";
+    link.rel = "noopener";
+    link.append(createElement("span", "visually-hidden", " (se abre en otra pestaña)"));
+  }
+
+  function createDate(value) {
+    const monthOnly = /^\d{4}-\d{2}$/.test(value);
+    const date = new Date(value + (monthOnly ? "-01" : "") + "T12:00:00");
+    if (isNaN(date)) return createElement("span", "", value);
+    const format = { month: "long", year: "numeric", ...(monthOnly ? {} : { day: "numeric" }) };
+    const time = createElement("time", "", date.toLocaleDateString("es-ES", format));
+    time.dateTime = value;
+    return time;
+  }
+
+  const newestFirst = (key) => (a, b) => String(b[key] || "").localeCompare(String(a[key] || ""));
+  const isWebUrl = (url) => /^https?:\/\//i.test(url || "");
+
+  /* ---------- Header and footer ---------- */
+
+  // Drawn with CSS from images/logo.svg, so it takes the text color in light and dark mode.
+  function createLogo() {
+    const logo = createElement("span", "logo");
+    logo.setAttribute("aria-hidden", "true");
+    return logo;
+  }
+
+  function renderLayout() {
+    const bar = createElement("div", "site-bar");
+    const nav = createElement("nav", "site-nav");
+    nav.id = "site-nav";
+    nav.setAttribute("aria-label", "Principal");
+    SITE.menu.forEach(({ label, url, pages }) => {
+      const link = createLink(url, label);
+      if (pages.includes(page)) link.setAttribute("aria-current", pages[0] === page ? "page" : "true");
+      nav.append(link);
+    });
+
+    const toggle = createElement("button", "menu-toggle", "Menú");
+    toggle.type = "button";
+    toggle.setAttribute("aria-controls", "site-nav");
+    const setOpen = (open) => {
+      toggle.setAttribute("aria-expanded", String(open));
+      nav.classList.toggle("open", open);
+    };
+    setOpen(false);
+    toggle.onclick = () => setOpen(toggle.getAttribute("aria-expanded") !== "true");
+    bar.onkeydown = (event) => {
+      if (event.key === "Escape" && nav.classList.contains("open")) {
+        setOpen(false);
+        toggle.focus();
+      }
+    };
+
+    const home = createLink("index.html", "", "site-name");
+    home.append(createLogo(), createElement("span", "", SITE.name));
+    bar.append(home, toggle, nav);
+    byId("site-header").append(bar);
+
+    const footer = createElement("div", "panel");
+    if (SITE.email) {
+      footer.append(createElement("p", "footer-heading", "¿Hablamos?"), createLink(`mailto:${SITE.email}`, SITE.email, "footer-email"));
+    }
+    const columns = createElement("div", "footer-columns");
+    const createColumn = (heading, links) => {
+      const column = createElement("div");
+      const list = createElement("ul");
+      links.forEach((link) => {
+        const item = createElement("li");
+        item.append(link);
+        list.append(item);
+      });
+      column.append(createElement("p", "footer-heading", heading), list);
+      return column;
+    };
+    const about = createElement("div");
+    about.append(createLogo(), createElement("p", "site-name", SITE.name), createElement("p", "", SITE.description));
+    columns.append(
+      about,
+      createColumn("Secciones", SITE.menu.map(({ label, url }) => createLink(url, label))),
+      createColumn("Redes", SITE.social.map(({ label, url }) => {
+        const link = createLink(url, label);
+        openInNewTab(link);
+        return link;
+      }))
+    );
+    footer.append(columns);
+    byId("site-footer").append(footer);
+  }
+
+  /* ---------- Cards ---------- */
+
+  // "fallback" is the text shown when there is no image. Without it, the card has text only.
+  function createMedia(className, src, fallback) {
+    if (!src && !fallback) return null;
+    const media = createElement("div", className);
+    const showFallback = () => (fallback ? media.replaceChildren(createElement("span", "", fallback)) : media.remove());
+    if (src) {
+      const image = createElement("img");
+      image.alt = "";
+      image.onerror = showFallback;
+      image.src = src;
+      media.append(image);
+    } else {
+      showFallback();
+    }
+    media.setAttribute("aria-hidden", "true");
+    return media;
+  }
+
+  function createCard({ url, external, image, fallback, meta, title, summary }) {
+    const listItem = createElement("li");
+    const link = createLink(url, "", "card");
+    const media = createMedia("card-media", image, fallback);
+    if (media) link.append(media);
+
+    const content = createElement("div", "card-content");
+    const metaLine = createElement("p", "card-meta");
+    metaLine.append(...meta.filter(Boolean));
+    if (metaLine.childNodes.length) content.append(metaLine);
+    content.append(createElement("h3", "", title));
+    if (summary) content.append(createElement("p", "card-summary", summary));
+    link.append(content);
+    if (external) openInNewTab(link);
+    listItem.append(link);
+    return listItem;
+  }
+
+  function renderList(elements) {
+    byId("list").replaceChildren(...elements);
+    byId("empty-message").hidden = elements.length > 0;
+  }
+
+  /* ---------- Filters ---------- */
+
+  // Adds a row of buttons. Each option is { label, value }; an empty value means "no filter".
+  function addButtonFilter(name, options, onChange) {
+    const group = createElement("div", "filter-group");
+    group.setAttribute("role", "group");
+    group.setAttribute("aria-label", `Filtrar por ${name.toLowerCase()}`);
+    group.append(createElement("span", "filter-name", name));
+    options.forEach(({ label, value }) => {
+      const button = createElement("button", "chip", label);
+      button.type = "button";
+      button.setAttribute("aria-pressed", String(!value));
+      button.onclick = () => {
+        group.querySelectorAll("button").forEach((other) => other.setAttribute("aria-pressed", String(other === button)));
+        onChange(value);
+      };
+      group.append(button);
+    });
+    byId("filters").append(group);
+  }
+
+  // Adds a drop-down list. The years come from the items themselves, most recent first.
+  function addYearFilter(years, onChange) {
+    const label = createElement("label", "filter-group");
+    const select = createElement("select", "filter-select");
+    select.append(new Option("Todos", ""));
+    [...new Set(years.filter(Boolean))].sort().reverse().forEach((year) => select.append(new Option(year, year)));
+    select.onchange = () => onChange(select.value);
+    label.append(createElement("span", "filter-name", "Año"), select);
+    byId("filters").append(label);
+    // Some browsers restore the last choice when going back to the page.
+    window.addEventListener("pageshow", () => onChange(select.value));
+  }
+
+  /* ---------- Markdown ---------- */
+
+  // Splits a file into its header (between the --- lines) and its Markdown body.
+  function parseMarkdownFile(text) {
+    const match = text.replace(/^\uFEFF/, "").match(/^---\r?\n([\s\S]*?)\r?\n---\r?\n?([\s\S]*)$/);
+    if (!match) return null;
+    const data = { body: match[2] };
+    match[1].split(/\r?\n/).forEach((line) => {
+      const field = line.match(/^(\w+)\s*:\s*(.*)$/);
+      if (field) data[field[1]] = field[2].trim().replace(/^(["'])(.*)\1$/, "$2");
+    });
+    return data;
+  }
+
+  async function loadMarkdown(path) {
+    const response = await fetch(path, { cache: "no-cache" });
+    if (!response.ok) throw new Error(`${path}: ${response.status}`);
+    const data = parseMarkdownFile(await response.text());
+    if (!data || !data.title) throw new Error(`${path}: missing header or title`);
+    return data;
+  }
+
+  const contentPath = (folder, id) => `content/${folder}/${encodeURIComponent(id)}.md`;
+
+  // A file that fails to load is skipped, so it never breaks the whole list.
+  async function loadCollection(folder, ids) {
+    const results = await Promise.allSettled(
+      ids.map(async (id) => ({ id, ...(await loadMarkdown(contentPath(folder, id))) }))
+    );
+    results.filter((result) => result.status === "rejected").forEach((result) => console.error(result.reason));
+    const items = results.filter((result) => result.status === "fulfilled").map((result) => result.value);
+    if (ids.length && !items.length) throw new Error(`No files loaded from content/${folder}`);
+    return items;
+  }
+
+  function renderArticle(data, { back, meta = [] } = {}) {
+    const article = byId("article");
+    const header = createElement("header", "article-header panel");
+    const intro = createElement("div");
+    header.append(intro);
+    if (back) intro.append(createLink(back.url, back.label, "back-link"));
+    const metaLine = createElement("p", "card-meta");
+    metaLine.append(...meta.filter(Boolean));
+    if (metaLine.childNodes.length) intro.append(metaLine);
+    intro.append(createElement("h1", "", data.title));
+    if (data.summary) intro.append(createElement("p", "article-summary", data.summary));
+    if (isWebUrl(data.website)) {
+      const link = createLink(data.website, "Visitar la web", "button");
+      openInNewTab(link);
+      intro.append(link);
+    }
+
+    const body = createElement("div", "article-body");
+    body.innerHTML = marked.parse(data.body);
+    article.replaceChildren(header);
+    if (data.image) {
+      const image = createElement("img", "article-image");
+      image.alt = data.imageAlt || "";
+      image.onerror = () => image.remove();
+      image.src = data.image;
+      header.append(image);
+    }
+    article.append(body);
+    document.title = page === "about" ? document.title : `${data.title} · ${SITE.name}`;
+    if (data.summary) document.querySelector('meta[name="description"]').content = data.summary;
+  }
+
+  /* ---------- Pages ---------- */
+
+  async function renderPosts() {
+    const posts = (await loadCollection("posts", POSTS)).sort(newestFirst("date"));
+    renderList(posts.map((post) => createCard({
+      ...post,
+      url: `post.html?id=${encodeURIComponent(post.id)}`,
+      meta: [post.date && createDate(post.date)]
+    })));
+  }
+
+  async function renderProjects() {
+    const projects = (await loadCollection("projects", PROJECTS)).sort(newestFirst("year"));
+    renderList(projects.map((project) => createCard({
+      ...project,
+      url: `project.html?id=${encodeURIComponent(project.id)}`,
+      meta: [project.year && createElement("span", "", project.year)]
+    })));
+  }
+
+  async function renderDetail(folder, ids, back, createMeta) {
+    const id = new URLSearchParams(location.search).get("id");
+    if (!ids.includes(id)) {
+      const message = createElement("p", "empty-message", "Esta página no existe. ");
+      message.append(createLink(back.url, back.label));
+      byId("article").replaceChildren(message);
+      return;
+    }
+    const data = await loadMarkdown(contentPath(folder, id));
+    renderArticle(data, { back, meta: createMeta(data) });
+  }
+
+  function createAward(award) {
+    const item = createElement("li", "award");
+    const content = createElement("div");
+    if (award.position) content.append(createElement("p", "award-position", award.position));
+    content.append(createElement("h3", "", award.title));
+    if (award.organization) content.append(createElement("p", "award-organization", award.organization));
+    if (award.summary) content.append(createElement("p", "award-summary", award.summary));
+    if (award.url) {
+      const link = createLink(award.url, award.urlLabel || "Más información", "text-link");
+      if (isWebUrl(award.url)) openInNewTab(link);
+      content.append(link);
+    }
+    item.append(content);
+    const media = createMedia("award-media", award.image);
+    if (media) {
+      if (award.imageAlt) {
+        media.removeAttribute("aria-hidden");
+        media.querySelector("img").alt = award.imageAlt;
+      }
+      item.append(media);
+    }
+    return item;
+  }
+
+  function renderAwards() {
+    const awards = AWARDS
+      .map((award) => ({ ...award, year: String(award.year || "") }))
+      .sort(newestFirst("year"));
+
+    const showYear = (selected) => {
+      const visible = awards.filter((award) => !selected || award.year === selected);
+      const years = [...new Set(visible.map((award) => award.year))];
+      renderList(years.map((year) => {
+        const group = createElement("li", "award-year");
+        const list = createElement("ul");
+        list.append(...visible.filter((award) => award.year === year).map(createAward));
+        group.append(createElement("h2", "", year), list);
+        return group;
+      }));
+    };
+
+    addYearFilter(awards.map((award) => award.year), showYear);
+    showYear("");
+  }
+
+  // "label" is the button text, "value" the scope used in news.js
+  const SCOPES = [
+    { label: "Todas", value: "" },
+    { label: "Locales", value: "local" },
+    { label: "Regionales", value: "regional" },
+    { label: "Nacionales", value: "national" },
+    { label: "Internacionales", value: "international" }
+  ];
+
+  function renderPress() {
+    const news = NEWS
+      .filter((item) => item && item.title && isWebUrl(item.url))
+      .map((item) => ({
+        ...item,
+        source: item.source || new URL(item.url).hostname.replace(/^www\./, ""),
+        scope: (item.scope || "").trim().toLowerCase(),
+        year: (item.date || "").slice(0, 4)
+      }))
+      .sort(newestFirst("date"));
+
+    const selected = { scope: "", year: "" };
+    const show = (changes) => {
+      Object.assign(selected, changes);
+      renderList(news
+        .filter((item) => !selected.scope || item.scope === selected.scope)
+        .filter((item) => !selected.year || item.year === selected.year)
+        .map((item) => createCard({
+          ...item,
+          external: true,
+          fallback: item.source,
+          meta: [createElement("strong", "", item.source), item.date && createDate(item.date)]
+        })));
+    };
+
+    addButtonFilter("Ámbito", SCOPES, (scope) => show({ scope }));
+    addYearFilter(news.map((item) => item.year), (year) => show({ year }));
+    show({});
+  }
+
+  const PAGES = {
+    home: renderPosts,
+    projects: renderProjects,
+    awards: renderAwards,
+    press: renderPress,
+    about: async () => renderArticle(await loadMarkdown("content/about.md")),
+    post: () => renderDetail("posts", POSTS, { label: "Publicaciones", url: "index.html" },
+      (post) => [post.date && createDate(post.date)]),
+    project: () => renderDetail("projects", PROJECTS, { label: "Proyectos", url: "projects.html" },
+      (project) => [project.year && createElement("span", "", project.year)])
+  };
+
+  async function start() {
+    renderLayout();
+    try {
+      await PAGES[page]();
+    } catch (error) {
+      console.error(error);
+      const text = location.protocol === "file:"
+        ? "Los ficheros Markdown solo se cargan desde un servidor web. Mira cómo verlo en tu ordenador en README.md."
+        : "No se ha podido cargar el contenido. Vuelve a intentarlo en unos minutos.";
+      byId("main").append(createElement("p", "empty-message", text));
+    }
+  }
+  start();
+})();
