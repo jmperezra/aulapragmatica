@@ -15,5 +15,11 @@ const POSTS = [
 const PROJECTS = [
   "eyesense",
   "alesia",
-  "rememora"
+  "startup-cyl",
+  "rememora",
+  "foodsafety",
+  "carne-joven",
+  "huellas",
+  "avila-en-tapas",
+  "plagricola"
 ];

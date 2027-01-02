@@ -53,7 +53,7 @@ const AWARDS = [
   {
     title: "Premios de Investigación e Innovación 2025-2026",
     organization: "Junta de Castilla y León",
-    position: "Premiado en Formación Profesional",
+    position: "Proyecto ganador en Formación Profesional",
     year: 2026,
     summary: "Por EyeSense, desarrollado con los alumnos y con ASPACE.",
     image: "",
@@ -62,12 +62,12 @@ const AWARDS = [
   },
   {
     title: "Premios Destacando",
-    organization: "",
+    organization: "Asociación Española para la Iniciativa Joven",
     position: "Ganador",
     year: 2026,
     summary: "Por EyeSense, en un acto al que nos acompañaron usuarios de ASPACE.",
     image: "",
-    url: ""
+    url: "https://destacando.es/gala-2026-2027/"
   },
   {
     title: "Premios de Educación de Castilla y León",
@@ -126,11 +126,11 @@ const AWARDS = [
   {
     title: "VIII Concurso de Datos Abiertos",
     organization: "Junta de Castilla y León",
-    position: "Primer premio",
+    position: "Primer premio en Recurso Didáctico",
     year: 2024,
     summary: "Por StartUp CyL, que ayuda a crear empresas con inteligencia artificial y datos abiertos.",
     image: "",
-    url: ""
+    url: "https://datosabiertos.jcyl.es/web/es/concurso-datos-abiertos/premiados-viii-concurso-datos.html"
   },
   {
     title: "VII Concurso de Datos Abiertos",
@@ -139,7 +139,7 @@ const AWARDS = [
     year: 2023,
     summary: "Por Carné Joven, una aplicación con las ofertas para jóvenes de la comunidad.",
     image: "",
-    url: "https://aulapragmatica.es/blog/el-proyecto-carne-joven-gana-la-vii-edicion-de-los-datos-abiertos-de-cyl/"
+    url: "https://datos.gob.es/es/noticias/conoce-los-proyectos-ganadores-del-vii-concurso-de-datos-abiertos-de-castilla-y-leon"
   },
   {
     title: "Premios de Educación de Castilla y León",
@@ -182,7 +182,7 @@ const AWARDS = [
     organization: "Indra",
     position: "Segundo premio",
     year: 2015,
-    summary: "Por RED.",
+    summary: "Por RED, Repositorio Empresarial Distribuido: una idea para reunir el código de la empresa y reutilizarlo entre proyectos.",
     image: "",
     url: ""
   },

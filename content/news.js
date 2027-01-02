@@ -272,6 +272,14 @@ const NEWS = [
     summary: "Entrevista sobre la empatía en el aula."
   },
   {
+    title: "Proyectos ganadores de los concursos de datos de Euskadi y Castilla y León",
+    url: "https://datos.gob.es/es/noticias/proyectos-ganadores-de-los-concursos-de-datos-de-euskadi-y-castilla-y-leon",
+    source: "datos.gob.es",
+    scope: "national",
+    date: "2025-01-14",
+    summary: "StartUp CyL, primer premio en la categoría de Recurso Didáctico."
+  },
+  {
     title: "José María Pérez Ramos, finalista en los Premios a Mejor Docente de España",
     url: "https://www.tribunaavila.com/noticias/388569/jose-maria-perez-ramos-finalista-en-los-premios-a-mejor-docente-de-espana",
     source: "Tribuna de Ávila",
@@ -312,12 +320,12 @@ const NEWS = [
     summary: "El proyecto de los alumnos para las terapias con recuerdos."
   },
   {
-    title: "Winning projects of the 7th Castile and Leon open data competition",
-    url: "https://datos.gob.es/en/noticias/find-out-about-winning-projects-7th-castile-and-leon-open-data-competition",
+    title: "Conoce los proyectos ganadores del VII concurso de datos abiertos de Castilla y León",
+    url: "https://datos.gob.es/es/noticias/conoce-los-proyectos-ganadores-del-vii-concurso-de-datos-abiertos-de-castilla-y-leon",
     source: "datos.gob.es",
     scope: "national",
     date: "2024-02-15",
-    summary: "The Youth Card app, first prize in the student category."
+    summary: "La aplicación del Carné Joven, premiada en la categoría de estudiantes."
   },
   {
     title: "La aplicación móvil que ayuda a localizar mascotas perdidas en Ávila",

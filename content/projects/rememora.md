@@ -16,3 +16,7 @@ Rememora apoya las terapias de reminiscencia, que trabajan con los recuerdos y l
 ## Resultados
 
 La probaron más de 50 personas mayores. También la presentamos a la asociación de alzhéimer de Ávila y participó en los Premios de Investigación de Castilla y León.
+
+## Para saber más
+
+- [Artículo en las actas de PiiECyL 2024](https://piiecyl.usal.es/wp-content/uploads/2024/12/PIIECYL2024-1.pdf), página 141 (PDF)

@@ -29,3 +29,10 @@ Lo desarrollamos con ASPACE. Participan de forma voluntaria cuatro profesores. E
 - Premio de Investigación e Innovación de Castilla y León 2026.
 - Premio Impacto Social en los Premios Aulas de Emprendimiento 2026.
 - Entre las 35 experiencias más innovadoras de SIMO Educación 2026.
+- Premio Destacando 2026.
+- Proyecto AulaEmpresa+ de Castilla y León 2025-2026.
+
+## Para saber más
+
+- [Vídeo del proyecto](https://youtu.be/X0gp9FcH4eU)
+- [Resumen de la investigación](https://www.researchgate.net/publication/408442977_EyeSense_Comunicacion_Adaptativa_Ampliada_y_Predictiva_mediante_Inteligencia_Artificial_Realidad_Mixta_e_IoT_en_contextos_educativos_Resumen_del_Proyecto)
