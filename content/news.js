@@ -16,6 +16,14 @@
 */
 const NEWS = [
   {
+    title: "Podcast: Más de Uno Ávila, 28 de diciembre",
+    url: "https://www.ondaceroavila.es/PodcastAvila?c=xc947qi&p=avilaonda",
+    source: "Onda Cero Ávila",
+    scope: "local",
+    date: "2026-12-28",
+    summary: "Mi paso por el programa de radio Más de Uno Ávila. Dura 32 minutos."
+  },
+  {
     title: "Un profesor nacido en Plasencia, entre los 50 candidatos al mejor docente del mundo",
     url: "https://www.hoy.es/plasencia/profesor-nacido-plasencia-candidatos-mejor-docente-mundo-20261228075543-nt.html",
     source: "HOY, Diario de Extremadura",
