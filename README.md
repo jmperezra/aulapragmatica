@@ -9,7 +9,8 @@ Static site, with no database or build step. Every push to `main` publishes it t
 | Awards | `content/awards.js` |
 | Press | `content/news.js` |
 | About | `content/about.md` |
-| Site name, menu, footer links | `js/config.js` |
+| Privacy policy | `content/privacy.md` |
+| Site name, menu, license, social links | `js/config.js` |
 | Colors | `css/theme.css` |
 | Page titles and intros | `*.html` |
 

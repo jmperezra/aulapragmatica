@@ -82,30 +82,33 @@
     if (SITE.email) {
       footer.append(createElement("p", "footer-heading", "¿Hablamos?"), createLink(`mailto:${SITE.email}`, SITE.email, "footer-email"));
     }
-    const columns = createElement("div", "footer-columns");
-    const createColumn = (heading, links) => {
-      const column = createElement("div");
-      const list = createElement("ul");
-      links.forEach((link) => {
-        const item = createElement("li");
-        item.append(link);
-        list.append(item);
-      });
-      column.append(createElement("p", "footer-heading", heading), list);
-      return column;
-    };
-    const about = createElement("div");
+    const about = createElement("div", "footer-about");
     about.append(createLogo(), createElement("p", "site-name", SITE.name), createElement("p", "", SITE.description));
-    columns.append(
-      about,
-      createColumn("Secciones", SITE.menu.map(({ label, url }) => createLink(url, label))),
-      createColumn("Redes", SITE.social.map(({ label, url }) => {
-        const link = createLink(url, label);
-        openInNewTab(link);
-        return link;
-      }))
-    );
-    footer.append(columns);
+
+    const social = createElement("ul", "social-links");
+    SITE.social.forEach(({ label, icon, url }) => {
+      const link = createLink(url, "");
+      const image = createElement("span", "social-icon");
+      image.style.setProperty("--icon", `url("${new URL(`images/social/${icon}.svg`, document.baseURI)}")`);
+      link.append(image, createElement("span", "visually-hidden", label));
+      link.title = label;
+      openInNewTab(link);
+      const item = createElement("li");
+      item.append(link);
+      social.append(item);
+    });
+    const networks = createElement("div");
+    networks.append(createElement("p", "footer-heading", "Redes sociales"), social);
+
+    const legal = createElement("p", "footer-legal");
+    const license = createLink(SITE.license.url, SITE.license.label);
+    openInNewTab(license);
+    license.rel = "license noopener";
+    legal.append(createLink("privacy.html", "Política de privacidad"), license);
+
+    const columns = createElement("div", "footer-columns");
+    columns.append(about, networks);
+    footer.append(columns, legal);
     byId("site-footer").append(footer);
   }
 
@@ -255,9 +258,12 @@
 
   /* ---------- Pages ---------- */
 
-  async function renderPosts() {
+  const HOME_POSTS = 6;
+
+  // "limit" shows only the most recent ones. Without it, all of them.
+  async function renderPosts(limit) {
     const posts = (await loadCollection("posts", POSTS)).sort(newestFirst("date"));
-    renderList(posts.map((post) => createCard({
+    renderList(posts.slice(0, limit).map((post) => createCard({
       ...post,
       url: `post.html?id=${encodeURIComponent(post.id)}`,
       meta: [post.date && createDate(post.date)]
@@ -370,12 +376,14 @@
   }
 
   const PAGES = {
-    home: renderPosts,
+    home: () => renderPosts(HOME_POSTS),
+    posts: () => renderPosts(),
     projects: renderProjects,
     awards: renderAwards,
     press: renderPress,
     about: async () => renderArticle(await loadMarkdown("content/about.md")),
-    post: () => renderDetail("posts", POSTS, { label: "Publicaciones", url: "index.html" },
+    privacy: async () => renderArticle(await loadMarkdown("content/privacy.md")),
+    post: () => renderDetail("posts", POSTS, { label: "Publicaciones", url: "posts.html" },
       (post) => [post.date && createDate(post.date)]),
     project: () => renderDetail("projects", PROJECTS, { label: "Proyectos", url: "projects.html" },
       (project) => [project.year && createElement("span", "", project.year)])
