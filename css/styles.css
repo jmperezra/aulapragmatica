@@ -76,7 +76,7 @@ a.site-name { display: inline-flex; align-items: center; gap: 12px; }
 .site-nav a:hover { color: var(--primary); }
 .site-nav a[aria-current] { color: var(--primary); box-shadow: 0 2px 0 var(--primary); }
 .menu-toggle { display: none; }
-@media (max-width: 1079px) {
+@media (max-width: 999px) {
   .site-bar { justify-content: space-between; padding-block: 10px; }
   .site-header .logo { width: 48px; }
   .menu-toggle {

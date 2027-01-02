@@ -4,9 +4,9 @@ const SITE = {
   description: "La web de Chema Pérez Ramos, profesor de Informática en Formación Profesional. Ávila.",
   menu: [
     { label: "Inicio", url: "index.html", pages: ["home"] },
-    { label: "Publicaciones", url: "posts.html", pages: ["posts", "post"] },
+    { label: "Posts", url: "posts.html", pages: ["posts", "post"] },
     { label: "Proyectos", url: "projects.html", pages: ["projects", "project"] },
-    { label: "Reconocimientos", url: "awards.html", pages: ["awards"] },
+    { label: "Premios", url: "awards.html", pages: ["awards"] },
     { label: "Talks", url: "talks.html", pages: ["talks"] },
     { label: "Prensa", url: "press.html", pages: ["press"] },
     { label: "Sobre mí", url: "about.html", pages: ["about"] }

@@ -497,7 +497,7 @@
     press: renderPress,
     about: async () => renderSections(await loadMarkdown("content/about.md")),
     privacy: async () => renderArticle(await loadMarkdown("content/privacy.md")),
-    post: () => renderDetail("posts", POSTS, { label: "Publicaciones", url: "posts.html" },
+    post: () => renderDetail("posts", POSTS, { label: "Posts", url: "posts.html" },
       (post) => [post.date && createDate(post.date)]),
     project: () => renderDetail("projects", PROJECTS, { label: "Proyectos", url: "projects.html" },
       (project) => [project.year && createElement("span", "", project.year)])
