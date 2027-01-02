@@ -8,9 +8,7 @@ image:
 
 Desde muy joven he querido ser profesor. Tengo que reconocer que mi vocación inicial era ser profesor de Educación Física, porque mi vida giraba en torno al deporte, especialmente al fútbol: primero como jugador y después como árbitro.
 
-<!-- PHOTO: save it as images/about/football.jpg and remove this line and the last one
-<figure><img src="images/about/football.jpg" alt=""><figcaption>Estadio Ramón de Carranza (Cádiz). A la izquierda Chema, en el centro Jesús Gil Manzano y a la derecha Felipe De arriba</figcaption></figure>
--->
+<figure><img src="images/about/football.jpg" alt="Tres árbitros y los dos capitanes posan en el centro del campo antes del partido"><figcaption>Estadio Ramón de Carranza (Cádiz). A la izquierda Chema, en el centro Jesús Gil Manzano y a la derecha Felipe De arriba</figcaption></figure>
 
 El fútbol era mi prioridad, tanto que dejé los estudios en un segundo plano. Acabé el instituto como pude y, cuando llegó el momento de ir a la universidad, mi nota media no me dio para estudiar INEF. Así que tiré por mi segunda opción y mi segunda pasión: la Informática. Tras un año complicado en la universidad, decidí matricularme en un Ciclo Formativo de Grado Superior en Desarrollo de Aplicaciones Informáticas.
 
@@ -22,29 +20,21 @@ Para ser profesor no bastaba con el Ciclo Formativo, así que volví a la univer
 
 Cuando empecé a trabajar en la empresa privada, me encantó: desarrollar aplicaciones, resolver problemas, crear productos digitales… Tanto me gustó que me quedé 15 años. Tuve la suerte de trabajar en grandes empresas como Conetate (como fundador), Restalo, Indra, Mobile One To One, Fintonic, Ontruck y Tymit (en Londres). Conocí a muchas personas de culturas muy distintas. Es una experiencia que repetiría sin dudarlo.
 
-<!-- PHOTO: save it as images/about/android-talk.jpg and remove this line and the last one
-<figure><img src="images/about/android-talk.jpg" alt=""><figcaption>Aquí estoy dando una charla a la Comunidad Android de Madrid</figcaption></figure>
--->
+<figure><img src="images/about/android-talk.jpg" alt="Chema explica qué es Lint ante un grupo de desarrolladores"><figcaption>Aquí estoy dando una charla a la Comunidad Android de Madrid</figcaption></figure>
 
 Algo que descubrí en Ontruck fue el shadowing: estar cerca del usuario, conocer sus necesidades y sus demandas, empatizar con él, ver cómo usaba nuestro producto…
 
-<!-- PHOTO: save it as images/about/ontruck.jpg and remove this line and the last one
-<figure><img src="images/about/ontruck.jpg" alt=""><figcaption>Aquí estoy con uno de los usuarios de la App de OnTruck</figcaption></figure>
--->
+<figure><img src="images/about/ontruck.jpg" alt="Chema, con chaleco amarillo, junto a un conductor delante de un camión de OnTruck"><figcaption>Aquí estoy con uno de los usuarios de la App de OnTruck</figcaption></figure>
 
 ## Llegó el momento de ser profesor
 
 En 2019, justo antes de la pandemia, decidí que era el momento de dar el paso y cumplir mi sueño: ser docente. Me llegó la oportunidad de dar clase en la Formación Profesional Básica del IES Alonso de Madrigal y, aunque la había rechazado otros años, esta vez acepté.
 
-<!-- PHOTO: save it as images/about/moon-game.jpg and remove this line and the last one
-<figure><img src="images/about/moon-game.jpg" alt=""><figcaption>Campeonato con el juego de mesa "Moon" para conocer cómo funciona un PC</figcaption></figure>
--->
+<figure><img src="images/about/moon-game.jpg" alt="Aula con el juego Moon proyectado en la pantalla, junto a la pizarra"><figcaption>Campeonato con el juego de mesa "Moon" para conocer cómo funciona un PC</figcaption></figure>
 
 Mi paso por la empresa privada y mi vocación por la investigación científica influyen directamente en mi forma de trabajar como docente. Creo mucho en la ciencia e intento que mis decisiones en el aula tengan una base científica y empírica.
 
-<!-- PHOTO: save it as images/about/retrospective.jpg and remove this line and the last one
-<figure><img src="images/about/retrospective.jpg" alt=""><figcaption>Desarrollo de una retrospectiva para detectar problemas actuales</figcaption></figure>
--->
+<figure><img src="images/about/retrospective.jpg" alt="Pizarra con notas de colores agrupadas en viento, objetivo, sol, ancla, y rocas y tiburones"><figcaption>Desarrollo de una retrospectiva para detectar problemas actuales</figcaption></figure>
 
 Actualmente imparto clases de Formación Profesional, ESO y Bachillerato en el IES Alonso de Madrigal. Suelo aplicar la metodología de Aprendizaje Basado en Proyectos, y los proyectos que realizo tienen un fin social. Mi objetivo es que los alumnos vean que la tecnología cambia la vida de las personas, pero también puede aislarlas.
 
@@ -57,5 +47,5 @@ Esta etapa impacta en los proyectos que realizo en mis clases. La mayoría de el
 Hablo mucho de empatía en mis clases. Soy «el pesado» de la empatía y de las emociones. Muchos compañeros me preguntan por qué insisto tanto en la empatía en clases de tecnología. Mi respuesta es siempre la misma: "Tenemos en el aula a los futuros desarrolladores de productos digitales. Tenemos la oportunidad de hacer de nuestros alumnos personas empáticas. Ellos decidirán qué producto desarrollar. Ojalá la empatía adquirida en mis clases sirva para crear productos digitales que ayuden a las personas".
 
 <!-- PHOTO: save it as images/about/award-aspace.jpg and remove this line and the last one
-<figure><img src="images/about/award-aspace.jpg" alt=""><figcaption>Entrega de Premios Destacados al Proyecto EyeSense junto con usuarios de ASPACE.</figcaption></figure>
+<figure><img src="images/about/award-aspace.jpg" alt=""><figcaption>Entrega de los Premios Destacando al Proyecto EyeSense junto con usuarios de ASPACE.</figcaption></figure>
 -->

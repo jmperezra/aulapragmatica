@@ -65,7 +65,7 @@ const AWARDS = [
     organization: "",
     position: "Ganador",
     year: 2026,
-    summary: "",
+    summary: "Por EyeSense, en un acto al que nos acompañaron usuarios de ASPACE.",
     image: "",
     url: ""
   },
