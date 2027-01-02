@@ -16,6 +16,38 @@
 */
 const NEWS = [
   {
+    title: "Un profesor nacido en Plasencia, entre los 50 candidatos al mejor docente del mundo",
+    url: "https://www.hoy.es/plasencia/profesor-nacido-plasencia-candidatos-mejor-docente-mundo-20261228075543-nt.html",
+    source: "HOY, Diario de Extremadura",
+    scope: "regional",
+    date: "2026-12-28",
+    summary: "Mi candidatura, contada desde mi ciudad natal."
+  },
+  {
+    title: "Dos profesores de FP españoles se colocan entre los finalistas de los Premios de Educación Global 2027",
+    url: "https://www.elmundo.es/espana/2026/12/19/6b26647afc6c8301228b45b5.html",
+    source: "El Mundo",
+    scope: "national",
+    date: "2026-12-19",
+    summary: "Los dos finalistas españoles, uno de Ávila y otra de Málaga."
+  },
+  {
+    title: "Un profesor de Castilla y León aspira a convertirse en el mejor docente del mundo…",
+    url: "https://www.lavozdemedinadigital.com/2026/12/un-profesor-de-castilla-y-leon-aspira-a-convertirse-en-el-mejor-docente-del-mundo-y-ganar-un-millon-de-dolares/",
+    source: "La Voz de Medina",
+    scope: "regional",
+    date: "2026-12-19",
+    summary: "La selección entre los 50 finalistas del Global Teacher Prize 2027."
+  },
+  {
+    title: "Top 50 shortlist announced for $1 million GEMS Education Global Teacher Prize 2027",
+    url: "https://finance.yahoo.com/small-business/articles/top-50-shortlist-announced-1-130000061.html",
+    source: "Yahoo Finance",
+    scope: "international",
+    date: "2026-12-08",
+    summary: "Press release with the 50 finalists, including two teachers from Spain."
+  },
+  {
     title: "Los dos docentes españoles nominados al «Nobel de la Educación» 2027",
     url: "https://www.elespanol.com/observatorio-educacion/20261224/jose-perez-patry-santos-docentes-espanoles-nominados-nobel-educacion-premio-millon-dolares/1003744505300_0.html",
     source: "El Español",
