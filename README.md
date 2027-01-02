@@ -8,6 +8,7 @@ Static site, with no database or build step. Every push to `main` publishes it t
 | Posts | `content/posts/*.md` + `content/index.js` |
 | Projects | `content/projects/*.md` + `content/index.js` |
 | Awards | `content/awards.js` |
+| Talks | `content/talks.js` + `images/talks` |
 | Press | `content/news.js` |
 | About | `content/about.md` |
 | Privacy policy | `content/privacy.md` |

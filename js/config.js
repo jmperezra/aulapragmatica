@@ -7,6 +7,7 @@ const SITE = {
     { label: "Publicaciones", url: "posts.html", pages: ["posts", "post"] },
     { label: "Proyectos", url: "projects.html", pages: ["projects", "project"] },
     { label: "Reconocimientos", url: "awards.html", pages: ["awards"] },
+    { label: "Talks", url: "talks.html", pages: ["talks"] },
     { label: "Prensa", url: "press.html", pages: ["press"] },
     { label: "Sobre mí", url: "about.html", pages: ["about"] }
   ],

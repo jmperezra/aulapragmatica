@@ -377,49 +377,73 @@
     renderArticle(data, { back, meta: createMeta(data) });
   }
 
-  function createAward(award) {
+  // Item of the lists grouped by year: awards and talks.
+  function createYearItem(data) {
     const item = createElement("li", "award");
     const content = createElement("div");
-    if (award.position) content.append(createElement("p", "award-position", award.position));
-    content.append(createElement("h3", "", award.title));
-    if (award.organization) content.append(createElement("p", "award-organization", award.organization));
-    if (award.summary) content.append(createElement("p", "award-summary", award.summary));
-    if (award.url) {
-      const link = createLink(award.url, award.urlLabel || "Más información", "text-link");
-      if (isWebUrl(award.url)) openInNewTab(link);
+    if (data.label) {
+      const label = createElement("p", "award-position");
+      label.append(data.label);
+      content.append(label);
+    }
+    content.append(createElement("h3", "", data.title));
+    if (data.detail) content.append(createElement("p", "award-organization", data.detail));
+    if (data.summary) content.append(createElement("p", "award-summary", data.summary));
+    if (data.url) {
+      const link = createLink(data.url, data.urlLabel || "Más información", "text-link");
+      if (isWebUrl(data.url)) openInNewTab(link);
       content.append(link);
     }
     item.append(content);
-    const media = createMedia("award-media", award.image);
+    const media = createMedia("award-media", data.image);
     if (media) {
-      if (award.imageAlt) {
+      if (data.imageAlt) {
         media.removeAttribute("aria-hidden");
-        media.querySelector("img").alt = award.imageAlt;
+        media.querySelector("img").alt = data.imageAlt;
       }
       item.append(media);
     }
     return item;
   }
 
-  function renderAwards() {
-    const awards = AWARDS
-      .map((award) => ({ ...award, year: String(award.year || "") }))
-      .sort(newestFirst("year"));
-
+  // Each item needs "year" (text). The order of the items is kept.
+  function renderByYear(items) {
     const showYear = (selected) => {
-      const visible = awards.filter((award) => !selected || award.year === selected);
-      const years = [...new Set(visible.map((award) => award.year))];
+      const visible = items.filter((item) => !selected || item.year === selected);
+      const years = [...new Set(visible.map((item) => item.year))];
       renderList(years.map((year) => {
         const group = createElement("li", "award-year");
         const list = createElement("ul");
-        list.append(...visible.filter((award) => award.year === year).map(createAward));
+        list.append(...visible.filter((item) => item.year === year).map(createYearItem));
         group.append(createElement("h2", "", year), list);
         return group;
       }));
     };
 
-    addYearFilter(awards.map((award) => award.year), showYear);
+    addYearFilter(items.map((item) => item.year), showYear);
     showYear("");
+  }
+
+  function renderAwards() {
+    renderByYear(AWARDS
+      .map((award) => ({
+        ...award,
+        label: award.position,
+        detail: award.organization,
+        year: String(award.year || "")
+      }))
+      .sort(newestFirst("year")));
+  }
+
+  function renderTalks() {
+    renderByYear(TALKS
+      .map((talk) => ({
+        ...talk,
+        label: talk.date && createDate(talk.date),
+        detail: [talk.event, talk.place].filter(Boolean).join(" · "),
+        year: (talk.date || "").slice(0, 4)
+      }))
+      .sort(newestFirst("date")));
   }
 
   // "label" is the button text, "value" the scope used in news.js
@@ -469,6 +493,7 @@
     posts: () => renderPosts(),
     projects: renderProjects,
     awards: renderAwards,
+    talks: renderTalks,
     press: renderPress,
     about: async () => renderSections(await loadMarkdown("content/about.md")),
     privacy: async () => renderArticle(await loadMarkdown("content/privacy.md")),
