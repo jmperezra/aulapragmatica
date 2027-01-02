@@ -252,7 +252,31 @@
       header.append(image);
     }
     article.append(body);
-    document.title = page === "about" ? document.title : `${data.title} · ${SITE.name}`;
+    document.title = `${data.title} · ${SITE.name}`;
+    if (data.summary) document.querySelector('meta[name="description"]').content = data.summary;
+  }
+
+  // Same header as the list pages, and one row for each "##" heading: title on the left, text on the right.
+  function renderSections(data) {
+    const header = createElement("div", "page-header");
+    header.append(createElement("h1", "", data.title));
+    if (data.summary) header.append(createElement("p", "", data.summary));
+
+    const content = createElement("div");
+    content.innerHTML = marked.parse(data.body);
+    const sections = createElement("div", "sections");
+    let body;
+    for (const node of [...content.childNodes]) {
+      if (node.nodeName === "H2" || (!body && node.nodeType === Node.ELEMENT_NODE)) {
+        const section = createElement("section", "section-row");
+        body = createElement("div", "article-body");
+        if (node.nodeName === "H2") section.append(node);
+        section.append(body);
+        sections.append(section);
+      }
+      if (node.nodeName !== "H2" && body) body.append(node);
+    }
+    byId("article").replaceChildren(header, sections);
     if (data.summary) document.querySelector('meta[name="description"]').content = data.summary;
   }
 
@@ -446,7 +470,7 @@
     projects: renderProjects,
     awards: renderAwards,
     press: renderPress,
-    about: async () => renderArticle(await loadMarkdown("content/about.md")),
+    about: async () => renderSections(await loadMarkdown("content/about.md")),
     privacy: async () => renderArticle(await loadMarkdown("content/privacy.md")),
     post: () => renderDetail("posts", POSTS, { label: "Publicaciones", url: "posts.html" },
       (post) => [post.date && createDate(post.date)]),

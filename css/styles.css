@@ -251,7 +251,17 @@ a.site-name { display: inline-flex; align-items: center; gap: 12px; }
   .award:has(.award-media) { grid-template-columns: 1fr 260px; }
 }
 
-/* Articles: posts, projects and about */
+/* Rows with the title on the left: about */
+.section-row { display: grid; gap: 16px 48px; padding-block: 40px; border-top: 1px solid var(--line); }
+.section-row h2 { font-size: 1.75rem; line-height: 1.25; color: var(--primary); text-wrap: balance; }
+.section-row .article-body { width: 100%; margin: 0; }
+.section-row figure img { width: 100%; }
+@media (min-width: 860px) {
+  .section-row { grid-template-columns: 260px 1fr; }
+  .section-row .article-body { margin-top: 2px; }
+}
+
+/* Articles: posts and projects */
 .article { overflow-wrap: break-word; }
 .article-header { display: grid; gap: 32px; align-items: center; }
 .article-header .card-meta { font-size: 1rem; }
