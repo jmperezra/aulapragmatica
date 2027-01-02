@@ -4,6 +4,7 @@ Static site, with no database or build step. Every push to `main` publishes it t
 
 | To change | Edit |
 | --- | --- |
+| Home photos | `index.html` + `images/home` |
 | Posts | `content/posts/*.md` + `content/index.js` |
 | Projects | `content/projects/*.md` + `content/index.js` |
 | Awards | `content/awards.js` |

@@ -256,6 +256,68 @@
     if (data.summary) document.querySelector('meta[name="description"]').content = data.summary;
   }
 
+  /* ---------- Carousel ---------- */
+
+  const SLIDE_SECONDS = 6;
+
+  function startCarousel(carousel) {
+    const slides = [...carousel.querySelectorAll("img")];
+    if (slides.length < 2) return;
+    let current = 0;
+    let playing = !matchMedia("(prefers-reduced-motion: reduce)").matches;
+    let timer;
+
+    const controls = createElement("div", "carousel-controls");
+    const dots = slides.map((slide, index) => {
+      const dot = createElement("button", "carousel-dot");
+      dot.type = "button";
+      dot.setAttribute("aria-label", `Ver la foto ${index + 1} de ${slides.length}`);
+      dot.onclick = () => show(index);
+      return dot;
+    });
+    const toggle = createElement("button", "carousel-toggle");
+    toggle.type = "button";
+    toggle.onclick = () => setPlaying(!playing);
+    controls.append(toggle, ...dots);
+    carousel.append(controls);
+    carousel.classList.add("ready");
+
+    // Each change restarts the countdown. It waits while the pointer or the focus is on the carousel.
+    function schedule() {
+      clearTimeout(timer);
+      if (!playing) return;
+      timer = setTimeout(() => {
+        if (document.hidden || carousel.matches(":hover") || carousel.querySelector(":focus-visible")) schedule();
+        else show(current + 1);
+      }, SLIDE_SECONDS * 1000);
+    }
+
+    function show(index) {
+      current = (index + slides.length) % slides.length;
+      slides.forEach((slide, position) => slide.classList.toggle("current", position === current));
+      dots.forEach((dot, position) => dot.setAttribute("aria-current", String(position === current)));
+      schedule();
+    }
+
+    function setPlaying(value) {
+      playing = value;
+      toggle.classList.toggle("paused", !playing);
+      toggle.setAttribute("aria-label", playing ? "Parar el carrusel" : "Reanudar el carrusel");
+      schedule();
+    }
+
+    // Swipe on touch screens.
+    let startX = null;
+    carousel.addEventListener("touchstart", (event) => { startX = event.touches[0].clientX; }, { passive: true });
+    carousel.addEventListener("touchend", (event) => {
+      const distance = event.changedTouches[0].clientX - startX;
+      if (Math.abs(distance) > 40) show(current + (distance < 0 ? 1 : -1));
+    });
+
+    setPlaying(playing);
+    show(0);
+  }
+
   /* ---------- Pages ---------- */
 
   const HOME_POSTS = 6;
@@ -376,7 +438,10 @@
   }
 
   const PAGES = {
-    home: () => renderPosts(HOME_POSTS),
+    home: () => {
+      startCarousel(byId("carousel"));
+      return renderPosts(HOME_POSTS);
+    },
     posts: () => renderPosts(),
     projects: renderProjects,
     awards: renderAwards,
