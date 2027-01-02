@@ -11,7 +11,7 @@ const SITE = {
     { label: "Sobre mí", url: "about.html", pages: ["about"] }
   ],
   // Shown large in the footer. Leave it empty to hide it.
-  email: "jmperezra@gmail.com",
+  email: "",
   license: {
     label: "Contenido Creative Commons v4 (BY-NC-SA)",
     url: "https://creativecommons.org/licenses/by-nc-sa/4.0/deed.es"

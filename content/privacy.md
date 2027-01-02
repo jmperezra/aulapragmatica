@@ -7,7 +7,7 @@ summary: Esta web no usa cookies y yo no recojo tus datos. Aquí te explico lo p
 
 ## Quién es el responsable
 
-José María Pérez Ramos, profesor de Informática en Ávila. Puedes escribirme a [jmperezra@gmail.com](mailto:jmperezra@gmail.com).
+José María Pérez Ramos, profesor de Informática en Ávila. Puedes escribirme por cualquiera de las redes sociales que aparecen al final de la página.
 
 ## Qué datos recojo
 
@@ -27,11 +27,11 @@ En esta web hay enlaces a periódicos, redes sociales y otras páginas. Cuando e
 
 ## Si me escribes
 
-Si me escribes por correo o por una red social, usaré tus datos solo para contestarte.
+Si me escribes por una red social, usaré tus datos solo para contestarte.
 
 ## Tus derechos
 
-Escribiéndome a ese mismo correo, puedes pedirme acceder a tus datos, corregirlos o borrarlos, limitar su uso, oponerte a él o que te los entregue. Si crees que no los he tratado bien, puedes reclamar ante la [Agencia Española de Protección de Datos](https://www.aepd.es).
+Puedes pedirme acceder a tus datos, corregirlos o borrarlos, limitar su uso, oponerte a él o que te los entregue. Si crees que no los he tratado bien, puedes reclamar ante la [Agencia Española de Protección de Datos](https://www.aepd.es).
 
 ## Cambios
 
