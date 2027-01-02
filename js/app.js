@@ -258,7 +258,7 @@
 
   /* ---------- Carousel ---------- */
 
-  const SLIDE_SECONDS = 6;
+  const SLIDE_SECONDS = 4;
 
   function startCarousel(carousel) {
     const slides = [...carousel.querySelectorAll("img")];
